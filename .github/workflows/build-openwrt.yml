@@ -104,7 +104,7 @@ jobs:
 
     - name: 缓存核心工具链 (Toolchain)
       id: cache-toolchain
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: |
           openwrt/staging_dir/host*
@@ -157,7 +157,7 @@ jobs:
 
     - name: 上传固件到 Artifacts
       if: env.UPLOAD_FIRMWARE == 'true'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: OpenWrt_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
         path: ${{ env.FIRMWARE }}
@@ -207,7 +207,7 @@ jobs:
       if: env.UPLOAD_RELEASE == 'true'
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3
       with:
         tag_name: ${{ steps.tag.outputs.release_tag }}
         body_path: release.txt
