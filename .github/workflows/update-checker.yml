@@ -65,7 +65,7 @@ jobs:
 
     - name: 保存 Hash 缓存
       if: steps.cacheHash.outputs.cache-hit != 'true' && steps.trigger.outcome == 'success'
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       with:
         path: .commitHash
         key: X86-CORE-${{ steps.getHash.outputs.commitHash }}
